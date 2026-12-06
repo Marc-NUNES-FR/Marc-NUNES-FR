@@ -5,14 +5,15 @@
 Mémo persistant pour les sessions Vibe Code : ce fichier survit aux conversations et permet à une
 nouvelle session de reprendre le travail en cours.
 
-## 🔧 En attente : repo `Ir-remote`
+## 🔧 Repo `Ir-remote` — correctif appliqué ✅
 
-**Problème** : la branche `vibe/copy-workflows-9f5903` (PR #1) a copié les 9 workflows de
-`Calculator` sans les renommer. Les artefacts/releases portent le nom « Calculator » au lieu de
+**Problème (résolu)** : la branche `vibe/copy-workflows-9f5903` (PR #1) avait copié les 9 workflows de
+`Calculator` sans les renommer. Les artefacts/releases portaient le nom « Calculator » au lieu de
 « Ir-remote ».
 
-**Correctif prêt** (préparé par une session qui n'avait pas accès en écriture au repo) — à appliquer
-dans `.github/workflows/` de la branche `vibe/copy-workflows-9f5903`, puis pousser dans la PR #1 :
+**Correctif appliqué le 6 décembre 2026** (commit `39d5334` poussé dans la PR #1) :
+build-apk.yml, release-apk.yml et backup-apk.yml utilisent désormais des noms d'artefacts, fichiers
+de release et titre de release « Ir-remote ». Aucun workflow ne référence plus « Calculator ».
 
 - `build-apk.yml` : artefacts `calculator-debug-apk` / `calculator-release-apk` → `ir-remote-debug-apk` / `ir-remote-release-apk`
 - `release-apk.yml` : `Calculator-$TAG.apk/.zip/.tar.gz` → `Ir-remote-$TAG.*`, motif `Calculator-*` → `Ir-remote-*`, artefact `calculator-build-*` → `ir-remote-build-*`, titre de release `--title "Calculator $TAG"` → `--title "Ir-remote $TAG"`
@@ -25,6 +26,8 @@ sed -i 's/Calculator-/Ir-remote-/g; s/calculator-/ir-remote-/g; s/--title "Calcu
 ```
 
 ⚠️ Ne pas remplacer le lien `github.com/Marc-NUNES-FR/Calculator` s'il apparaît dans un commentaire.
+
+Reste à faire côté PR #1 : merger après revue et vérifier le premier run des workflows renommés.
 
 ## 🔑 Secrets à créer (interface GitHub, par repo)
 
