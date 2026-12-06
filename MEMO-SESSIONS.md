@@ -1,6 +1,6 @@
 # 📌 Mémo sessions Vibe Code
 
-> Dernière mise à jour : décembre 2025
+> Dernière mise à jour : décembre 2026
 
 Mémo persistant pour les sessions Vibe Code : ce fichier survit aux conversations et permet à une
 nouvelle session de reprendre le travail en cours.
